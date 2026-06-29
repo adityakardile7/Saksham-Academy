@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; }
+}
+
+/* ── Hall of Fame auto-scroll ───────────────────────────── */
+.hof-scroll-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.hof-fade-left,
+.hof-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 10;
+  pointer-events: none;
+}
+.hof-fade-left  { left: 0;  background: linear-gradient(to right, #ffffff, transparent); }
+.hof-fade-right { right: 0; background: linear-gradient(to left,  #ffffff, transparent); }
+
+.hof-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  padding: 8px 20px;
+  animation: hofScroll var(--hof-duration, 30s) linear infinite;
+}
+
+.hof-pause-on-hover:hover {
+  animation-play-state: paused;
+}
+
+@keyframes hofScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
